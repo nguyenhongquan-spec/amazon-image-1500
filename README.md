@@ -1,25 +1,25 @@
 # Amazon Image 1500 for Codex
 
-**Cả thư mục ảnh Amazon, cùng một khung 1500 × 1500 mà không méo sản phẩm.**
+**Turn a folder of product photos into 1500 × 1500 Amazon listing images, without stretching the product or cropping out what is in the box.**
 
-Kéo ảnh chữ nhật thành ảnh vuông dễ làm méo sản phẩm. Cắt vuông hàng loạt lại dễ mất viền, phụ kiện hoặc chữ in trên hộp. Skill này cho Codex hai cách xử lý rõ ràng: căn ảnh chính trên nền trắng hoặc giữ trọn bố cục ảnh phụ. Ảnh gốc luôn được giữ riêng.
+Squaring images by hand is slow. Stretching changes how a product looks; cropping can cut off a label or accessory. This Codex skill uses separate workflows for main and secondary images, keeps your originals untouched, and tells you which files need a closer look.
 
-| Chế độ | Kết quả |
+| Mode | What it does |
 | --- | --- |
-| **MAIN** | Căn giữa sản phẩm từ ảnh nền trong suốt hoặc nguồn nền trắng sạch; mục tiêu mặc định là 88% cạnh dài của vùng cắt. |
-| **Secondary** | Giữ trọn bố cục ảnh lifestyle hoặc infographic, thêm lề trắng khi cần, không cắt chi tiết. |
+| **Main** | Centers a reviewed transparent cutout or clean white-background product photo on white. The default framing target is 88% along the longest side of the crop. |
+| **Secondary** | Keeps the full lifestyle photo or infographic and adds white padding where needed. It does not crop the artwork or text. |
 
-Xuất JPG hoặc PNG sRGB. Có báo cáo ảnh đã xuất, ảnh bị bỏ qua và ảnh bị phóng lớn. Chạy tại máy xử lý, không cần API key hay Node.js, không ghi đè ảnh gốc, không tự đưa ảnh lên Seller Central.
+Outputs are **sRGB JPEG or PNG**. The optional JSON report lists exported files, skipped files and warnings such as upscaling. Processing runs locally with Python and Pillow. No API key, Node.js or Seller Central account is required.
 
-## Cài và dùng với Codex
+## Install in Codex
 
-Clone repo hoặc chọn **Code → Download ZIP**, rồi chép thư mục `skills/amazon-image-1500` vào `.agents/skills/` trong project hoặc `~/.agents/skills/` cho tài khoản của bạn. Mở lại phiên Codex nếu chưa thấy skill.
+Clone the repo or select **Code → Download ZIP**. Copy `skills/amazon-image-1500` into your project’s `.agents/skills/` folder, or into `~/.agents/skills/` for your user account. If the skill does not appear, open a new Codex session.
 
-> $amazon-image-1500 Chuẩn hóa thư mục ./photos thành ảnh MAIN Amazon 1500 × 1500. Lưu ở ./ready, giữ nguyên màu, tỷ lệ và số món. Báo riêng ảnh nào cần xem lại.
+> $amazon-image-1500 Prepare the images in ./photos as 1500 × 1500 Amazon MAIN images. Save them to ./ready. Preserve color, proportions and pack count. List the files that need manual review.
 
-## Chạy trực tiếp trên Windows
+## Run without Codex
 
-Cần Python 3.10 trở lên. Mở PowerShell tại thư mục repo:
+Use Python 3.10 or later. From the repository root on Windows PowerShell:
 
 ```powershell
 py -m venv .venv
@@ -27,8 +27,8 @@ py -m venv .venv
 .\.venv\Scripts\python.exe .\skills\amazon-image-1500\scripts\amazon_image.py .\photos --output-dir .\ready --mode main --report
 ```
 
-Trên macOS/Linux dùng `python3 -m venv .venv`, rồi dùng `./.venv/bin/python` và dấu `/` trong đường dẫn. Dùng `--mode secondary` cho ảnh phụ, `--format png` nếu cần ảnh không mất dữ liệu, hoặc `--recursive` để xử lý cả thư mục con. Dùng thư mục đích mới cho mỗi lần lưu báo cáo.
+On macOS or Linux, use `python3 -m venv .venv`, call `./.venv/bin/python`, and use `/` in paths. Use `--mode secondary` for secondary images, `--format png` for lossless output, or `--recursive` to include subfolders. Use a fresh output folder for each run with `--report`.
 
-## Biết ảnh nào cần xem lại
+## Review before uploading
 
-Skill không tự tách nền phức tạp, vẽ lại sản phẩm, xóa chữ hay cam kết ảnh sẽ được Amazon duyệt. Với sản phẩm màu trắng, lưới mảnh hoặc trong suốt, nên dùng ảnh tách nền đã kiểm tra. Trước khi đăng, đối chiếu số món, màu, chữ in, viền sản phẩm và [quy định ảnh theo danh mục của Amazon](https://sellercentral.amazon.com/help/hub/reference/external/G1881).
+This is not a background remover or an Amazon approval checker. Use a reviewed cutout for tricky backgrounds, white product edges, fine mesh or transparent parts. Check the product, pack count, labels and edges against the original, then check [Amazon’s image requirements](https://sellercentral.amazon.com/help/hub/reference/external/G1881) for your marketplace and category. The tool never uploads to Seller Central.
