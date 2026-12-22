@@ -1,8 +1,8 @@
-# Amazon Image 1500 for Codex
+# Amazon Image 1500 for Claude Code and Codex
 
 **Turn a folder of product photos into 1500 × 1500 Amazon listing images, without stretching the product or cropping out what is in the box.**
 
-Squaring images by hand is slow. Stretching changes how a product looks; cropping can cut off a label or accessory. This Codex skill uses separate workflows for main and secondary images, keeps your originals untouched, and tells you which files need a closer look.
+Squaring images by hand is slow. Stretching changes how a product looks; cropping can cut off a label or accessory. The same skill works in Claude Code and Codex. It uses separate workflows for main and secondary images, keeps your originals untouched, and tells you which files need a closer look.
 
 | Mode | What it does |
 | --- | --- |
@@ -11,13 +11,22 @@ Squaring images by hand is slow. Stretching changes how a product looks; croppin
 
 Outputs are **sRGB JPEG or PNG**. The optional JSON report lists exported files, skipped files and warnings such as upscaling. Processing runs locally with Python and Pillow. No API key, Node.js or Seller Central account is required.
 
-## Install in Codex
+## Install in Claude Code or Codex
 
-Clone the repo or select **Code → Download ZIP**. Copy `skills/amazon-image-1500` into your project’s `.agents/skills/` folder, or into `~/.agents/skills/` for your user account. If the skill does not appear, open a new Codex session.
+Clone the repository or choose **Code → Download ZIP** and extract it. Copy the entire `skills/amazon-image-1500` folder, including `SKILL.md` and `scripts/`, into the destination below. Create the destination directory if it does not exist. To use both assistants, copy the same folder to both destinations.
 
-> $amazon-image-1500 Prepare the images in ./photos as 1500 × 1500 Amazon MAIN images. Save them to ./ready. Preserve color, proportions and pack count. List the files that need manual review.
+| Assistant | Install in one project | Install for your user account | Invoke |
+| --- | --- | --- | --- |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/` | `~/.claude/skills/` | `/amazon-image-1500` |
+| [Codex](https://developers.openai.com/codex/skills/) | `.agents/skills/` | `~/.agents/skills/` | `$amazon-image-1500` |
 
-## Run without Codex
+On Windows, `~` means your user home folder. Open a fresh session in the project with your photos and use the matching command.
+
+Example request: **Prepare the images in `./photos` as 1500 × 1500 Amazon MAIN images. Save them to `./ready`, preserve color, proportions and pack count, and list any files that need manual review.**
+
+The shared Python processor requires Python 3.10+ and Pillow. If Pillow is missing, install it in a virtual environment as shown below. These folders are for the local Claude Code and Codex clients, not for uploading a skill to the Claude web app.
+
+## Run without an AI assistant
 
 Use Python 3.10 or later. From the repository root on Windows PowerShell:
 
